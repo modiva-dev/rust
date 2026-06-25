@@ -1,0 +1,34 @@
+[package]
+name = "modiva"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+description = "Official Rust SDK for the Modiva API — one typed, async client for 94 social & ads integrations."
+repository = "https://github.com/modiva-ai/modiva-rust"
+homepage = "https://modiva.ai"
+documentation = "https://docs.rs/modiva"
+readme = "README.md"
+keywords = ["modiva", "social", "api", "sdk", "integrations"]
+categories = ["api-bindings", "asynchronous"]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+uuid = { version = "1", features = ["v4"] }
+futures = "0.3"
+tokio = { version = "1", features = ["time"] }
+url = "2.5"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
+futures = "0.3"
+
+[[example]]
+name = "publish_post"
